@@ -8,7 +8,7 @@
 
 <style>
 :root {
-  color-scheme: dark;
+  color-scheme:dark;
   --bg:#090d16;
   --panel:#111827;
   --line:#253247;
@@ -18,112 +18,84 @@
   --red:#ff6b7d;
   --blue:#77a9ff;
 }
-
-* {box-sizing:border-box}
-
-body {
-  margin:0;
-  padding:24px;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,sans-serif;
+*{box-sizing:border-box}
+body{
+  margin:0;padding:20px;background:var(--bg);
+  color:var(--text);font-family:Arial,sans-serif;
 }
-
-.container {
-  max-width:1200px;
-  margin:auto;
-}
-
-h1 {color:var(--green)}
-
-.panel {
+.container{max-width:1200px;margin:auto}
+h1{color:var(--green)}
+.panel,.stat{
   background:var(--panel);
   border:1px solid var(--line);
   border-radius:14px;
-  padding:20px;
-  margin-bottom:18px;
+  padding:18px;margin-bottom:16px;
 }
-
-.stats {
+.stats{
   display:grid;
   grid-template-columns:repeat(4,1fr);
   gap:12px;
 }
-
-.stat {
-  background:var(--panel);
-  border:1px solid var(--line);
-  padding:18px;
-  border-radius:12px;
-}
-
-.stat strong {
-  display:block;
-  font-size:26px;
-  margin-top:10px;
-}
-
-.green {color:var(--green)}
-.red {color:var(--red)}
-.blue {color:var(--blue)}
-.muted {color:var(--muted)}
-
-textarea,input,select {
-  width:100%;
-  padding:13px;
-  background:#09111e;
-  color:white;
-  border:1px solid var(--line);
-  border-radius:8px;
-  margin:8px 0 15px;
-  font-size:15px;
-}
-
-button {
-  background:#2563eb;
-  color:white;
-  border:0;
-  border-radius:8px;
-  padding:13px 18px;
-  cursor:pointer;
-  margin:4px;
-  font-size:14px;
-}
-
-button:hover {background:#3979ee}
-button:disabled {opacity:.5}
-
-.table-wrap {overflow-x:auto}
-
-table {
-  width:100%;
-  min-width:650px;
-  border-collapse:collapse;
-}
-
-th,td {
-  padding:13px;
-  border-bottom:1px solid var(--line);
-  text-align:left;
-  font-size:13px;
-}
-
-th {color:var(--muted)}
-
-a {color:var(--blue)}
-
-.status {
-  padding:10px;
-  background:#09111e;
-  border-radius:8px;
+.stat strong{
+  display:block;font-size:25px;margin-top:10px;
   overflow-wrap:anywhere;
 }
-
-@media(max-width:650px) {
-  body {padding:12px}
-  .stats {grid-template-columns:repeat(2,1fr)}
-  .panel {padding:15px}
-  button {width:100%;margin:5px 0}
+.green{color:var(--green)}
+.red{color:var(--red)}
+.blue{color:var(--blue)}
+.muted{color:var(--muted)}
+textarea,select{
+  width:100%;padding:13px;
+  background:#09111e;color:white;
+  border:1px solid var(--line);
+  border-radius:8px;margin:8px 0 15px;
+  font-size:15px;
+}
+button{
+  background:#2563eb;color:white;border:0;
+  border-radius:8px;padding:13px 18px;
+  cursor:pointer;margin:4px;
+}
+button:disabled{opacity:.5}
+.table-wrap{overflow-x:auto}
+table{width:100%;min-width:650px;border-collapse:collapse}
+th,td{
+  padding:13px;border-bottom:1px solid var(--line);
+  text-align:left;font-size:13px;
+}
+th{color:var(--muted)}
+a{color:var(--blue)}
+.status{
+  padding:12px;background:#09111e;
+  border-radius:8px;overflow-wrap:anywhere;
+}
+.balance-card{
+  background:#0b1522;border:1px solid #244237;
+  padding:16px;border-radius:12px;margin:12px 0;
+}
+.balance-number{
+  font-size:25px;font-weight:bold;
+  color:var(--green);margin-top:9px;
+  overflow-wrap:anywhere;
+}
+.balance-address{
+  color:var(--muted);font-size:12px;
+  overflow-wrap:anywhere;margin-top:6px;
+}
+.total-balance{
+  background:#10251f;border:1px solid #28644d;
+  padding:20px;border-radius:12px;margin-bottom:16px;
+}
+.total-balance strong{
+  display:block;font-size:30px;
+  color:var(--green);margin-top:10px;
+  overflow-wrap:anywhere;
+}
+@media(max-width:650px){
+  body{padding:12px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .panel{padding:14px}
+  button{width:100%;margin:5px 0}
 }
 </style>
 </head>
@@ -134,32 +106,50 @@ a {color:var(--blue)}
 <h1>BC.Game Solana Tracker</h1>
 <p class="muted">SOLANA MAINNET · WALLET MONITORING</p>
 
+<!-- STATYSTYKI -->
+
 <div class="stats">
-
-<div class="stat">
-Zakupy BC
-<strong class="green" id="buys">0</strong>
+ <div class="stat">
+  Zakupy BC
+  <strong class="green" id="buys">0</strong>
+ </div>
+ <div class="stat">
+  Sprzedaże BC
+  <strong class="red" id="sells">0</strong>
+ </div>
+ <div class="stat">
+  Transfery BC
+  <strong class="blue" id="transfers">0</strong>
+ </div>
+ <div class="stat">
+  Portfele
+  <strong id="walletCount">3</strong>
+ </div>
 </div>
 
-<div class="stat">
-Sprzedaże BC
-<strong class="red" id="sells">0</strong>
-</div>
-
-<div class="stat">
-Transfery BC
-<strong class="blue" id="transfers">0</strong>
-</div>
-
-<div class="stat">
-Portfele
-<strong id="walletCount">3</strong>
-</div>
-
-</div>
+<!-- SALDA BC -->
 
 <div class="panel">
+<h2>💰 Salda BC.Game</h2>
 
+<div class="total-balance">
+ Łączna liczba BC na monitorowanych portfelach
+ <strong id="totalBalance">Ładowanie...</strong>
+ <span class="muted">BC</span>
+</div>
+
+<div id="balanceList">
+ <p class="muted">Oczekiwanie na pobranie sald...</p>
+</div>
+
+<p class="muted" id="balanceUpdated">
+ Salda nie zostały jeszcze pobrane.
+</p>
+</div>
+
+<!-- PORTFELE -->
+
+<div class="panel">
 <h2>Monitorowane portfele</h2>
 
 <textarea id="addresses" rows="5">8VQsWFzxZea6RpWW3tYySWEvBaTcCJEX7Xdwnsv9XeND
@@ -186,11 +176,11 @@ Odśwież teraz
 <p class="status" id="status">
 Oczekiwanie na połączenie...
 </p>
-
 </div>
 
-<div class="panel">
+<!-- HISTORIA -->
 
+<div class="panel">
 <h2>Historia transakcji BC.Game</h2>
 
 <select id="filter" onchange="render()">
@@ -202,7 +192,6 @@ Oczekiwanie na połączenie...
 
 <div class="table-wrap">
 <table>
-
 <thead>
 <tr>
 <th>Czas</th>
@@ -212,65 +201,60 @@ Oczekiwanie na połączenie...
 <th>Transakcja</th>
 </tr>
 </thead>
-
 <tbody id="transactions">
-<tr>
-<td colspan="5">Kliknij Zapisz i połącz.</td>
-</tr>
+<tr><td colspan="5">Kliknij Zapisz i połącz.</td></tr>
 </tbody>
-
 </table>
 </div>
-
 </div>
 
 </div>
 
 <script>
 
-// ==================================
+// =====================================
 // KONFIGURACJA
-// ==================================
+// =====================================
 
-const MINT = "BCNT4t3rv5Hva8RnUtJUJLnxzeFAabcYp8CghC1SmWin";
+const MINT =
+"BCNT4t3rv5Hva8RnUtJUJLnxzeFAabcYp8CghC1SmWin";
 
-// NOWY PUBLICZNY RPC SOLANA
-const RPC = "https://solana-rpc.publicnode.com";
+const RPC =
+"https://solana-rpc.publicnode.com";
 
 let txs = [];
+let balances = {};
 let timer = null;
 let busy = false;
 
 const $ = id => document.getElementById(id);
 
 
-// ==================================
+// =====================================
 // PORTFELE
-// ==================================
+// =====================================
 
-function wallets() {
+function wallets(){
  return $("addresses").value
  .split(/\s+/)
- .map(x => x.trim())
+ .map(x=>x.trim())
  .filter(Boolean);
 }
 
-function validAddress(a) {
+function validAddress(a){
  return /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(a);
 }
 
 
-// ==================================
-// RPC CONNECTION
-// ==================================
+// =====================================
+// POŁĄCZENIE RPC
+// =====================================
 
-async function rpc(method,params) {
+async function rpc(method,params){
 
  const response = await fetch(RPC,{
   method:"POST",
-  headers:{
-   "Content-Type":"application/json"
-  },
+  headers:{"Content-Type":"application/json"},
   body:JSON.stringify({
    jsonrpc:"2.0",
    id:1,
@@ -279,13 +263,13 @@ async function rpc(method,params) {
   })
  });
 
- if(!response.ok) {
+ if(!response.ok){
   throw Error("RPC HTTP "+response.status);
  }
 
  const data = await response.json();
 
- if(data.error) {
+ if(data.error){
   throw Error(data.error.message);
  }
 
@@ -293,75 +277,191 @@ async function rpc(method,params) {
 }
 
 
-// ==================================
-// TOKEN BALANCE
-// ==================================
+// =====================================
+// POBIERANIE SALDA BC PORTFELA
+// =====================================
 
-function tokenBalance(arr,wallet) {
+async function fetchBalance(wallet){
 
- return arr
- .filter(x =>
-  x.mint === MINT &&
-  x.owner === wallet
- )
- .reduce((sum,x) => {
+ const result = await rpc(
+  "getTokenAccountsByOwner",
+  [
+   wallet,
+   {mint:MINT},
+   {encoding:"jsonParsed"}
+  ]
+ );
 
-  return sum + Number(
-   x.uiTokenAmount?.uiAmountString ||
-   x.uiTokenAmount?.uiAmount ||
-   0
-  );
+ let total = 0;
 
- },0);
+ for(const account of result.value || []){
+
+  const info =
+   account.account.data.parsed.info;
+
+  const amount =
+   info.tokenAmount.uiAmountString ??
+   info.tokenAmount.uiAmount ??
+   0;
+
+  total += Number(amount);
+ }
+
+ return total;
+}
+
+
+// =====================================
+// WYŚWIETLANIE SALD
+// =====================================
+
+function formatBC(number){
+
+ return Number(number).toLocaleString("pl-PL",{
+  maximumFractionDigits:6
+ });
+
+}
+
+function renderBalances(){
+
+ const ws = wallets();
+
+ let total = 0;
+
+ $("balanceList").innerHTML = ws.map((wallet,index)=>{
+
+  const balance = balances[wallet];
+
+  if(typeof balance === "number"){
+   total += balance;
+  }
+
+  const display =
+   typeof balance === "number"
+   ? formatBC(balance)
+   : "Oczekiwanie...";
+
+  return `
+   <div class="balance-card">
+    <div>Portfel ${index+1}</div>
+
+    <div class="balance-number">
+     ${display} BC
+    </div>
+
+    <div class="balance-address">
+     ${wallet}
+    </div>
+
+    <div style="margin-top:10px">
+     <a target="_blank" rel="noopener"
+     href="https://solscan.io/account/${wallet}">
+     Otwórz portfel w Solscan ↗
+     </a>
+    </div>
+   </div>
+  `;
+
+ }).join("");
+
+ const allLoaded = ws.length>0 &&
+  ws.every(w=>typeof balances[w]==="number");
+
+ $("totalBalance").textContent =
+  allLoaded ? formatBC(total) : "Niepełne dane";
+
+ if(allLoaded){
+  $("balanceUpdated").textContent =
+   "Ostatnia aktualizacja: "+
+   new Date().toLocaleString("pl-PL");
+ }else{
+  $("balanceUpdated").textContent =
+   "Nie udało się jeszcze pobrać wszystkich sald.";
+ }
 
 }
 
 
-// ==================================
-// TRANSACTION CLASSIFICATION
-// ==================================
+// =====================================
+// SALDA WSZYSTKICH PORTFELI
+// =====================================
 
-function classify(tx,wallet) {
+async function refreshBalances(){
 
- const meta = tx.meta;
+ const ws = wallets();
+
+ await Promise.all(ws.map(async wallet=>{
+
+  try{
+   balances[wallet] = await fetchBalance(wallet);
+  }catch(error){
+   console.error("Błąd salda:",wallet,error);
+   balances[wallet] = null;
+  }
+
+ }));
+
+ renderBalances();
+
+}
+
+
+// =====================================
+// HISTORIA TRANSAKCJI
+// =====================================
+
+function tokenBalance(arr,wallet){
+
+ return arr.filter(x=>
+  x.mint===MINT &&
+  x.owner===wallet
+ ).reduce((sum,x)=>
+  sum+Number(
+   x.uiTokenAmount?.uiAmountString ||
+   x.uiTokenAmount?.uiAmount || 0
+  ),0);
+
+}
+
+
+// =====================================
+// ROZPOZNAWANIE BUY / SELL
+// =====================================
+
+function classify(tx,wallet){
+
+ const meta=tx.meta;
 
  if(!meta) return null;
 
- const pre = meta.preTokenBalances || [];
- const post = meta.postTokenBalances || [];
+ const pre=meta.preTokenBalances||[];
+ const post=meta.postTokenBalances||[];
 
- const before = tokenBalance(pre,wallet);
- const after = tokenBalance(post,wallet);
+ const delta =
+  tokenBalance(post,wallet)-
+  tokenBalance(pre,wallet);
 
- const delta = after-before;
+ if(Math.abs(delta)<0.000000001) return null;
 
- if(Math.abs(delta)<0.000000001) {
-  return null;
- }
+ const keys=tx.transaction.message.accountKeys||[];
 
- const keys = tx.transaction.message.accountKeys || [];
-
- const index = keys.findIndex(k =>
-  (typeof k === "string" ? k : k.pubkey) === wallet
+ const index=keys.findIndex(k=>
+  (typeof k==="string"?k:k.pubkey)===wallet
  );
 
- const solBefore = index >= 0
-  ? Number(meta.preBalances[index])
-  : 0;
+ const solBefore=index>=0
+  ? Number(meta.preBalances[index]):0;
 
- const solAfter = index >= 0
-  ? Number(meta.postBalances[index])
-  : 0;
+ const solAfter=index>=0
+  ? Number(meta.postBalances[index]):0;
 
- let type = "TRANSFER";
+ let type="TRANSFER";
 
- // Wstępne rozpoznawanie swapów
- if(delta > 0 && solAfter < solBefore-5000) {
-  type = "BUY";
- }
-
- else if(delta < 0 && solAfter > solBefore+5000) {
-  type = "SELL";
+ if(delta>0 && solAfter<solBefore-5000){
+  type="BUY";
+ }else if(delta<0 && solAfter>solBefore+5000){
+  type="SELL";
  }
 
  return {
@@ -375,24 +475,24 @@ function classify(tx,wallet) {
 }
 
 
-// ==================================
-// DOWNLOAD WALLET HISTORY
-// ==================================
+// =====================================
+// HISTORIA PORTFELA
+// =====================================
 
-async function fetchWallet(wallet) {
+async function fetchWallet(wallet){
 
- const signatures = await rpc(
+ const signatures=await rpc(
   "getSignaturesForAddress",
   [wallet,{limit:30}]
  );
 
- const results = [];
+ const results=[];
 
- for(const item of signatures || []) {
+ for(const item of signatures||[]){
 
   if(item.err) continue;
 
-  const tx = await rpc(
+  const tx=await rpc(
    "getTransaction",
    [
     item.signature,
@@ -405,11 +505,9 @@ async function fetchWallet(wallet) {
 
   if(!tx) continue;
 
-  const parsed = classify(tx,wallet);
+  const parsed=classify(tx,wallet);
 
-  if(parsed) {
-   results.push(parsed);
-  }
+  if(parsed) results.push(parsed);
 
  }
 
@@ -418,142 +516,123 @@ async function fetchWallet(wallet) {
 }
 
 
-// ==================================
-// REFRESH
-// ==================================
+// =====================================
+// ODŚWIEŻANIE
+// =====================================
 
-async function refresh() {
+async function refresh(){
 
  if(busy) return;
 
- const ws = wallets();
+ const ws=wallets();
 
- if(!ws.length || ws.some(w => !validAddress(w))) {
-
-  $("status").textContent =
-   "Nieprawidłowy adres portfela.";
-
+ if(!ws.length || ws.some(w=>!validAddress(w))){
+  $("status").textContent="Nieprawidłowy adres portfela.";
   return;
  }
 
- busy = true;
+ busy=true;
+ $("refreshBtn").disabled=true;
 
- $("status").textContent =
-  "Łączenie z publicznym RPC Solana...";
+ $("status").textContent=
+  "Pobieranie sald i historii z Solany...";
 
- $("refreshBtn").disabled = true;
+ try{
 
- try {
+  // Pobranie aktualnych sald BC
+  await refreshBalances();
 
-  const results = await Promise.all(
+  // Pobranie historii transakcji
+  const results=await Promise.all(
    ws.map(fetchWallet)
   );
 
-  const map = new Map();
+  const map=new Map();
 
-  [...txs,...results.flat()].forEach(t => {
-
-   map.set(
-    t.signature+"_"+t.wallet,
-    t
-   );
-
+  [...txs,...results.flat()].forEach(t=>{
+   map.set(t.signature+"_"+t.wallet,t);
   });
 
-  txs = [...map.values()].sort(
-   (a,b) => (b.time||0)-(a.time||0)
+  txs=[...map.values()].sort(
+   (a,b)=>(b.time||0)-(a.time||0)
   );
 
   render();
 
-  $("status").textContent =
+  $("status").textContent=
    "POŁĄCZONO · PUBLICZNE RPC · "+
    new Date().toLocaleTimeString("pl-PL");
 
- } catch(error) {
+ }catch(error){
 
-  $("status").textContent =
+  $("status").textContent=
    "BŁĄD RPC: "+error.message+
    " · Spróbuj ponownie za chwilę.";
 
- } finally {
+ }finally{
 
-  busy = false;
-  $("refreshBtn").disabled = false;
+  busy=false;
+  $("refreshBtn").disabled=false;
 
  }
 
 }
 
 
-// ==================================
-// DISPLAY TRANSACTIONS
-// ==================================
+// =====================================
+// HISTORIA NA STRONIE
+// =====================================
 
-function render() {
+function render(){
 
- const filter = $("filter").value;
+ const filter=$("filter").value;
 
- const rows = txs.filter(t =>
-  filter === "ALL" || t.type === filter
+ const rows=txs.filter(t=>
+  filter==="ALL" || t.type===filter
  );
 
- $("buys").textContent =
-  txs.filter(t => t.type === "BUY").length;
+ $("buys").textContent=
+  txs.filter(t=>t.type==="BUY").length;
 
- $("sells").textContent =
-  txs.filter(t => t.type === "SELL").length;
+ $("sells").textContent=
+  txs.filter(t=>t.type==="SELL").length;
 
- $("transfers").textContent =
-  txs.filter(t => t.type === "TRANSFER").length;
+ $("transfers").textContent=
+  txs.filter(t=>t.type==="TRANSFER").length;
 
- $("walletCount").textContent = wallets().length;
+ $("walletCount").textContent=wallets().length;
 
- if(!rows.length) {
+ if(!rows.length){
 
-  $("transactions").innerHTML =
+  $("transactions").innerHTML=
    '<tr><td colspan="5">Brak wykrytych transakcji.</td></tr>';
 
   return;
 
  }
 
- $("transactions").innerHTML = rows.map(t => {
+ $("transactions").innerHTML=rows.map(t=>{
 
-  const date = t.time
-   ? new Date(t.time*1000).toLocaleString("pl-PL")
-   : "—";
+  const date=t.time
+   ?new Date(t.time*1000).toLocaleString("pl-PL")
+   :"—";
 
-  const color =
-   t.type === "BUY" ? "green" :
-   t.type === "SELL" ? "red" : "blue";
+  const color=
+   t.type==="BUY"?"green":
+   t.type==="SELL"?"red":"blue";
 
   return `
   <tr>
    <td>${date}</td>
-
+   <td>${t.wallet.slice(0,5)}...${t.wallet.slice(-5)}</td>
+   <td class="${color}">${t.type}</td>
+   <td>${formatBC(t.amount)}</td>
    <td>
-    ${t.wallet.slice(0,5)}...${t.wallet.slice(-5)}
-   </td>
-
-   <td class="${color}">
-    ${t.type}
-   </td>
-
-   <td>
-    ${t.amount.toLocaleString("pl-PL",{
-     maximumFractionDigits:6
-    })}
-   </td>
-
-   <td>
-    <a target="_blank"
-       rel="noopener"
-       href="https://solscan.io/tx/${t.signature}">
-       Solscan ↗
+    <a target="_blank" rel="noopener"
+    href="https://solscan.io/tx/${t.signature}">
+    Solscan ↗
     </a>
    </td>
-
   </tr>
   `;
 
@@ -562,29 +641,33 @@ function render() {
 }
 
 
-// ==================================
-// CONNECT
-// ==================================
+// =====================================
+// POŁĄCZENIE I AUTOMATYCZNE ODŚWIEŻANIE
+// =====================================
 
-function connect() {
+function connect(){
 
- localStorage.setItem(
-  "bc_wallets",
-  $("addresses").value
- );
+ const ws=wallets();
 
- localStorage.setItem(
-  "bc_interval",
-  $("interval").value
- );
-
- if(timer) {
-  clearInterval(timer);
+ if(!ws.length || ws.some(w=>!validAddress(w))){
+  $("status").textContent="Sprawdź adresy portfeli.";
+  return;
  }
+
+ localStorage.setItem("bc_wallets",$("addresses").value);
+ localStorage.setItem("bc_interval",$("interval").value);
+
+ if(timer) clearInterval(timer);
+
+ balances={};
+ txs=[];
+
+ renderBalances();
+ render();
 
  refresh();
 
- timer = setInterval(
+ timer=setInterval(
   refresh,
   Number($("interval").value)*1000
  );
@@ -592,23 +675,25 @@ function connect() {
 }
 
 
-// ==================================
-// INITIALIZATION
-// ==================================
+// =====================================
+// START
+// =====================================
 
-(function init() {
+(function init(){
 
- const saved = localStorage.getItem("bc_wallets");
+ const saved=localStorage.getItem("bc_wallets");
 
- if(saved) {
-  $("addresses").value = saved;
+ if(saved){
+  $("addresses").value=saved;
  }
 
- const interval = localStorage.getItem("bc_interval");
+ const interval=localStorage.getItem("bc_interval");
 
- if(interval) {
-  $("interval").value = interval;
+ if(interval){
+  $("interval").value=interval;
  }
+
+ renderBalances();
 
 })();
 
